@@ -1,6 +1,7 @@
 # Xbox Guide++
 
 给没有 Xbox Guide 键的手柄加一个快捷入口；用自定义的手柄或键盘组合键打开 Steam 大屏幕菜单，也可以发送 Xbox Guide 键
+<img width="1236" height="962" alt="image" src="https://github.com/user-attachments/assets/a0ccd202-8b2c-4431-9af8-d9c688e26f3b" />
 
 ## 构建
 
