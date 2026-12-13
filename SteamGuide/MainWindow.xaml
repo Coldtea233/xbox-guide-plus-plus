@@ -159,6 +159,10 @@
                           Checked="RequireHold_Changed" Unchecked="RequireHold_Changed"
                           ToolTipService.ToolTip="适用于键盘和手柄。短按保留原输入。"
                           AutomationProperties.HelpText="适用于键盘和手柄。短按保留原输入。" />
+                <CheckBox x:Name="StartupOption" Content="开机自启动"
+                          Checked="Startup_Changed" Unchecked="Startup_Changed"
+                          ToolTipService.ToolTip="登录 Windows 后自动启动并隐藏到系统托盘。"
+                          AutomationProperties.HelpText="登录 Windows 后自动启动并隐藏到系统托盘。移动程序位置后，请重新启用此选项。" />
                 <Grid ColumnSpacing="12">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

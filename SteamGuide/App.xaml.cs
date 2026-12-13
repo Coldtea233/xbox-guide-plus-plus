@@ -12,10 +12,13 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        bool startInBackground = Environment.GetCommandLineArgs()
+            .Skip(1)
+            .Any(argument => string.Equals(argument, StartupRegistration.BackgroundArgument, StringComparison.OrdinalIgnoreCase));
         instance = new Mutex(true, InstanceName, out bool first);
         if (!first)
         {
-            Native.ShowExistingInstance();
+            if (!startInBackground) Native.ShowExistingInstance();
             instance.Dispose();
             Exit();
             return;
@@ -24,7 +27,7 @@ public partial class App : Application
         try
         {
             window = new MainWindow();
-            window.Activate();
+            if (!startInBackground) window.Activate();
         }
         catch (Exception e)
         {

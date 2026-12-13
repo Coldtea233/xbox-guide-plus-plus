@@ -22,6 +22,7 @@ public sealed partial class MainWindow : Window
     private ChordTrigger keyboardTrigger;
     private readonly HashSet<string> captureReady = [];
     private Settings settings;
+    private bool startWithWindows;
     private bool initialized, exiting, hotkeyRegistered, trayAdded, dialogOpen, capturingPad;
     private bool captureStarted, sentThisChord, compactLayout;
     private nint smallIcon;
@@ -67,6 +68,7 @@ public sealed partial class MainWindow : Window
         Closed += (_, _) => Cleanup();
 
         settings = Settings.Load(out bool recovered);
+        startWithWindows = StartupRegistration.IsEnabled();
         if (settings.UseGuide && settings.Enabled && !steam.StartGuide())
         {
             settings = settings with { UseGuide = false };
@@ -129,6 +131,7 @@ public sealed partial class MainWindow : Window
         initialized = false;
         ListeningButton.IsChecked = settings.Enabled;
         RequireHoldOption.IsChecked = settings.RequireHold;
+        StartupOption.IsChecked = startWithWindows;
         StatusLabel.Text = settings.Enabled ? "正在监听" : "监听已暂停";
         ListeningActionLabel.Text = settings.Enabled ? "暂停监听" : "恢复监听";
         PauseActionIcon.Visibility = settings.Enabled ? Visibility.Visible : Visibility.Collapsed;
@@ -280,6 +283,26 @@ public sealed partial class MainWindow : Window
         Feedback.IsOpen = false;
         RefreshTriggerMonitoring();
         SaveSettings();
+    }
+
+    private void Startup_Changed(object sender, RoutedEventArgs e)
+    {
+        if (!initialized) return;
+        bool enabled = StartupOption.IsChecked == true;
+        try
+        {
+            StartupRegistration.SetEnabled(enabled);
+            startWithWindows = enabled;
+            Feedback.IsOpen = false;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException)
+        {
+            bool prior = initialized;
+            initialized = false;
+            StartupOption.IsChecked = startWithWindows;
+            initialized = prior;
+            Notify("无法更改开机自启动设置。", InfoBarSeverity.Warning);
+        }
     }
 
     private void Output_Changed(object sender, SelectionChangedEventArgs e)

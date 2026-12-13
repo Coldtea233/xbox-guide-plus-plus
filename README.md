@@ -10,6 +10,6 @@
 dotnet publish SteamGuide/SteamGuide.csproj -c Release -o artifacts/XboxGuidePortable
 ```
 
-仓库源码始于 1.2.0 的快照。较早版本的 Release 附有原版便携 ZIP；GitHub 自动生成的源码归档不代表对应旧版的源码
+仓库源码始于 1.2.0 的快照，目前包含 1.3.0 的更新。较早版本的 Release 附有原版便携 ZIP；GitHub 自动生成的源码归档不代表对应旧版的源码
 
 Xbox Guide++ 是独立工具，与微软、Xbox 和 Valve 无隶属关系。Microsoft Fluent System Icons 的许可见 `SteamGuide/ThirdPartyNotices.txt`。
