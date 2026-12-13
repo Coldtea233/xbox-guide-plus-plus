@@ -1,0 +1,224 @@
+<Window x:Class="SteamGuide.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Xbox Guide++">
+    <Grid x:Name="Root" Language="zh-CN" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+          SizeChanged="Root_SizeChanged">
+        <Grid.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.ThemeDictionaries>
+                    <ResourceDictionary x:Key="Light">
+                        <BitmapImage x:Key="GuideLogoSource" UriSource="ms-appx:///Assets/Guide-Light.png" />
+                    </ResourceDictionary>
+                    <ResourceDictionary x:Key="Default">
+                        <BitmapImage x:Key="GuideLogoSource" UriSource="ms-appx:///Assets/Guide.png" />
+                    </ResourceDictionary>
+                </ResourceDictionary.ThemeDictionaries>
+                <Style x:Key="SecondaryText" TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                </Style>
+                <Style x:Key="CaptureReadoutStyle" TargetType="Border">
+                    <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                    <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                    <Setter Property="BorderThickness" Value="1" />
+                    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+                    <Setter Property="Padding" Value="14,12" />
+                </Style>
+                <Style x:Key="RecordingButtonStyle" TargetType="Button">
+                    <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="VerticalAlignment" Value="Stretch" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                    <Setter Property="Padding" Value="18,14" />
+                    <Setter Property="MinHeight" Value="100" />
+                </Style>
+            </ResourceDictionary>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TitleBar x:Name="AppTitleBar" Title="Xbox Guide++">
+            <TitleBar.IconSource>
+                <BitmapIconSource UriSource="ms-appx:///Assets/Guide.png" ShowAsMonochrome="True" />
+            </TitleBar.IconSource>
+        </TitleBar>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="PageContent" MaxWidth="840" Padding="28,18,28,20" Spacing="16">
+                <Grid x:Name="ShortcutLayout" ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="BrandColumn" Width="172" />
+                        <ColumnDefinition x:Name="ShortcutColumn" Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid x:Name="BrandLayout" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition x:Name="LogoColumn" Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Image x:Name="GuideLogo" Grid.ColumnSpan="2" Source="{ThemeResource GuideLogoSource}"
+                               AutomationProperties.AccessibilityView="Raw" Width="98" Height="98"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <ToggleButton x:Name="ListeningButton" Grid.Row="1" Grid.ColumnSpan="2" MinHeight="72" Padding="12,8"
+                                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                      CornerRadius="{ThemeResource OverlayCornerRadius}"
+                                      Checked="Listening_Changed" Unchecked="Listening_Changed"
+                                      AutomationProperties.Name="后台监听">
+                            <ToggleButton.Resources>
+                                <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="ControlFillColorDefaultBrush" />
+                                <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="ControlFillColorSecondaryBrush" />
+                                <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="ControlFillColorTertiaryBrush" />
+                                <StaticResource x:Key="ToggleButtonForegroundChecked" ResourceKey="TextFillColorPrimaryBrush" />
+                                <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+                                <StaticResource x:Key="ToggleButtonForegroundCheckedPressed" ResourceKey="TextFillColorSecondaryBrush" />
+                                <StaticResource x:Key="ToggleButtonBorderBrushChecked" ResourceKey="ControlElevationBorderBrush" />
+                                <StaticResource x:Key="ToggleButtonBorderBrushCheckedPointerOver" ResourceKey="ControlElevationBorderBrush" />
+                                <StaticResource x:Key="ToggleButtonBorderBrushCheckedPressed" ResourceKey="ControlStrokeColorDefaultBrush" />
+                            </ToggleButton.Resources>
+                            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                <Viewbox Width="24" Height="24" VerticalAlignment="Center"
+                                         AutomationProperties.AccessibilityView="Raw">
+                                    <Canvas Width="24" Height="24">
+                                        <!-- Microsoft Fluent System Icons: Pause 24 Filled and Play 24 Filled (MIT). -->
+                                        <Path x:Name="PauseActionIcon" Fill="{ThemeResource TextFillColorPrimaryBrush}"
+                                              Data="M5.74609 3C4.7796 3 3.99609 3.7835 3.99609 4.75V19.25C3.99609 20.2165 4.7796 21 5.74609 21H9.24609C10.2126 21 10.9961 20.2165 10.9961 19.25V4.75C10.9961 3.7835 10.2126 3 9.24609 3H5.74609ZM14.7461 3C13.7796 3 12.9961 3.7835 12.9961 4.75V19.25C12.9961 20.2165 13.7796 21 14.7461 21H18.2461C19.2126 21 19.9961 20.2165 19.9961 19.25V4.75C19.9961 3.7835 19.2126 3 18.2461 3H14.7461Z" />
+                                        <Path x:Name="ResumeActionIcon" Fill="{ThemeResource TextFillColorPrimaryBrush}" Visibility="Collapsed"
+                                              Data="M5 5.27368C5 3.56682 6.82609 2.48151 8.32538 3.2973L20.687 10.0235C22.2531 10.8756 22.2531 13.124 20.687 13.9762L8.32538 20.7024C6.82609 21.5181 5 20.4328 5 18.726V5.27368Z" />
+                                    </Canvas>
+                                </Viewbox>
+                                <StackPanel Spacing="2">
+                                    <TextBlock x:Name="StatusLabel" FontWeight="SemiBold" FontSize="16" />
+                                    <TextBlock x:Name="ListeningActionLabel" FontSize="12" Style="{StaticResource SecondaryText}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ToggleButton>
+                    </Grid>
+                    <Grid x:Name="RecordingLayout" Grid.Column="1" RowSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Button x:Name="ControllerAction" Style="{StaticResource RecordingButtonStyle}" Click="Controller_Click"
+                                ToolTipService.ToolTip="录制手柄组合键" AutomationProperties.Name="录制手柄组合键">
+                            <Grid ColumnSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="40" Height="40" CornerRadius="{ThemeResource ControlCornerRadius}"
+                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Center">
+                                    <!-- Microsoft Fluent System Icons, Games 24 Regular (MIT). -->
+                                    <Viewbox Width="26" Height="26">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Fill="{ThemeResource TextFillColorPrimaryBrush}" Data="M14.9979 5C18.8639 5 21.9979 8.13401 21.9979 12C21.9979 15.7855 18.9931 18.8691 15.2385 18.9959L14.9979 19H9.00211C5.13611 19 2.00211 15.866 2.00211 12C2.00211 8.21455 5.00689 5.1309 8.76146 5.00406L9.00211 5H14.9979ZM14.9979 6.5H9.00211C5.96454 6.5 3.50211 8.96243 3.50211 12C3.50211 14.9635 5.84589 17.3795 8.7809 17.4956L9.00211 17.5H14.9979C18.0354 17.5 20.4979 15.0376 20.4979 12C20.4979 9.03652 18.1541 6.62046 15.2191 6.50437L14.9979 6.5ZM7.99999 9C8.4142 9 8.74999 9.33579 8.74999 9.75L8.74911 11.248L10.25 11.2487C10.6642 11.2487 11 11.5845 11 11.9987C11 12.413 10.6642 12.7487 10.25 12.7487L8.74911 12.748L8.74999 14.25C8.74999 14.6642 8.4142 15 7.99999 15C7.58578 15 7.24999 14.6642 7.24999 14.25L7.24911 12.748L5.74999 12.7487C5.33578 12.7487 4.99999 12.413 4.99999 11.9987C4.99999 11.5845 5.33578 11.2487 5.74999 11.2487L7.24911 11.248L7.24999 9.75C7.24999 9.33579 7.58578 9 7.99999 9ZM14.75 12.5C15.4403 12.5 16 13.0596 16 13.75C16 14.4404 15.4403 15 14.75 15C14.0596 15 13.5 14.4404 13.5 13.75C13.5 13.0596 14.0596 12.5 14.75 12.5ZM16.75 9C17.4403 9 18 9.55964 18 10.25C18 10.9404 17.4403 11.5 16.75 11.5C16.0596 11.5 15.5 10.9404 15.5 10.25C15.5 9.55964 16.0596 9 16.75 9Z" />
+                                        </Canvas>
+                                    </Viewbox>
+                                </Border>
+                                <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                                    <TextBlock Text="手柄组合键" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="ControllerLabel" Style="{StaticResource SecondaryText}" />
+                                </StackPanel>
+                                <FontIcon Grid.Column="2" Glyph="&#xE70F;" FontSize="16" VerticalAlignment="Center"
+                                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+                        </Button>
+                        <Button x:Name="KeyboardAction" Grid.Row="1" Style="{StaticResource RecordingButtonStyle}" Click="Keyboard_Click"
+                                ToolTipService.ToolTip="录制键盘组合键" AutomationProperties.Name="录制键盘组合键">
+                            <Grid ColumnSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="40" Height="40" CornerRadius="{ThemeResource ControlCornerRadius}"
+                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Center">
+                                    <FontIcon Glyph="&#xE765;" FontSize="22" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                                    <TextBlock Text="键盘组合键" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="KeyboardLabel" Style="{StaticResource SecondaryText}" />
+                                </StackPanel>
+                                <FontIcon Grid.Column="2" Glyph="&#xE70F;" FontSize="16" VerticalAlignment="Center"
+                                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+                        </Button>
+                    </Grid>
+                </Grid>
+
+                <CheckBox x:Name="RequireHoldOption" Content="长按 1 秒触发"
+                          Checked="RequireHold_Changed" Unchecked="RequireHold_Changed"
+                          ToolTipService.ToolTip="适用于键盘和手柄。短按保留原输入。"
+                          AutomationProperties.HelpText="适用于键盘和手柄。短按保留原输入。" />
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="DevicesLabel" Text="正在检测手柄…" Style="{StaticResource SecondaryText}"
+                               VerticalAlignment="Center" />
+                    <Button x:Name="LaunchButton" Grid.Column="1" Click="Launch_Click" MinHeight="36"
+                            AutomationProperties.Name="打开 Steam 大屏幕">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE740;" FontSize="14" />
+                            <TextBlock Text="打开 Steam 大屏幕" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                <InfoBar x:Name="Feedback" Visibility="Collapsed" IsClosable="True" IsOpen="False" Closed="Feedback_Closed" />
+                <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                          CornerRadius="{ThemeResource OverlayCornerRadius}" AutomationProperties.Name="发送方式">
+                    <Expander.Header>
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE713;" FontSize="16" />
+                            <TextBlock Grid.Column="1" Text="发送方式" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock x:Name="ModeSummary" Grid.Column="2" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Expander.Header>
+                    <StackPanel Spacing="10" Padding="0,4">
+                        <ComboBox x:Name="OutputMode" SelectionChanged="Output_Changed" AutomationProperties.Name="发送方式">
+                            <ComboBoxItem Content="Steam 快捷键" />
+                            <ComboBoxItem Content="Xbox Guide 键" />
+                        </ComboBox>
+                        <TextBlock x:Name="ModeDescription" Style="{StaticResource SecondaryText}" />
+                        <Grid x:Name="OverlayRow" ColumnSpacing="8" BorderThickness="0,1,0,0"
+                              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" Padding="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="3" VerticalAlignment="Center">
+                                <TextBlock Text="游戏内覆盖界面" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock x:Name="OverlayLabel" Style="{StaticResource SecondaryText}" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Click="Overlay_Click" Content="更改"
+                                    VerticalAlignment="Center" AutomationProperties.Name="更改 Steam 覆盖界面快捷键" />
+                        </Grid>
+                    </StackPanel>
+                </Expander>
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TrayHint" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" />
+                    <Button x:Name="HideButton" Grid.Column="1" Content="隐藏到托盘" Click="Hide_Click" MinHeight="34" />
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
